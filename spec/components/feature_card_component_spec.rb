@@ -19,4 +19,15 @@ RSpec.describe Home::FeatureCardComponent, type: :component do
     expect(rendered.css(".card-title").text).to eq("Export HD Images")
     expect(rendered.css(".card-text").text).to eq("Export your circuits as high definition images")
   end
+
+  it "sets loading='lazy' on the feature card image" do
+    rendered = render_inline(described_class.new(
+                               image_path: "homepage/export-hd.png",
+                               alt_text: "Export HD",
+                               title: "Export HD Images",
+                               description: "Export your circuits as high definition images"
+                             ))
+
+    expect(rendered.css("img").first["loading"]).to eq("lazy")
+  end
 end
