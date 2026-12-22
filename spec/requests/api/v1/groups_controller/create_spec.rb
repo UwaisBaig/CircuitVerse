@@ -31,6 +31,21 @@ RSpec.describe Api::V1::GroupsController, "#create", type: :request do
       end
     end
 
+    context "when authorized but tries to create group with invalid attributes" do
+      before do
+        token = get_auth_token(user)
+        post "/api/v1/groups",
+             headers: { Authorization: "Token #{token}" },
+             params: { name: "" }, as: :json
+      end
+
+      it "returns status unprocessable_content via invalid_resource!" do
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(response.parsed_body).to have_jsonapi_errors
+        expect(response.parsed_body["errors"].first["detail"]).to eq("invalid resource")
+      end
+    end
+
     context "when authenticated to create a group" do
       before do
         token = get_auth_token(user)

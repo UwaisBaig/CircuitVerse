@@ -43,6 +43,21 @@ RSpec.describe Api::V1::UsersController, "#update", type: :request do
       end
     end
 
+    context "when authenticated as the user and submits invalid attributes" do
+      before do
+        token = get_auth_token(user)
+        patch "/api/v1/users/#{user.id}",
+              params: { name: "" },
+              headers: { Authorization: "Token #{token}" }, as: :json
+      end
+
+      it "returns status unprocessable_content via invalid_resource!" do
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(response.parsed_body).to have_jsonapi_errors
+        expect(response.parsed_body["errors"].first["detail"]).to eq("invalid resource")
+      end
+    end
+
     context "when authenticated as the user to be updated" do
       before do
         token = get_auth_token(user)
