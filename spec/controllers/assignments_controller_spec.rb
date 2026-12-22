@@ -190,6 +190,20 @@ describe AssignmentsController, type: :request do
         expect(Project.find_by(id: @forked_project.id)).to be_nil
         expect(@project.assignment_id).to eq(@forked_project.assignment_id)
       end
+
+      it "preserves the submission grade by reassigning it to the original project" do
+        @assignment.update!(grading_scale: :letter)
+        grade = create(:grade, project: @forked_project, assignment: @assignment,
+                               grader: @primary_mentor, grade: "A", remarks: "Great work")
+
+        put group_assignment_path(@group, @assignment), params: { assignment:
+          { description: "new description" } }
+
+        expect(Project.find_by(id: @forked_project.id)).to be_nil
+        expect(Grade.find_by(id: grade.id)).to be_present
+        expect(grade.reload.project_id).to eq(@project.id)
+        expect(grade.grade).to eq("A")
+      end
     end
 
     context "when no forked project exists" do

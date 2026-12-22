@@ -74,16 +74,28 @@ class Assignment < ApplicationRecord
   end
 
   def check_reopening_status
-    projects.each do |proj|
+    projects.includes(:grade).each do |proj|
       next unless proj.project_submission == true
 
       old_project = Project.find_by(id: proj.forked_project_id)
       if old_project.nil?
         proj.update(project_submission: false)
       else
-        old_project.update(assignment_id: proj.assignment_id)
-        proj.destroy
+        restore_original_project(old_project, proj)
       end
     end
   end
+
+  private
+
+    def restore_original_project(old_project, submission_project)
+      ActiveRecord::Base.transaction do
+        old_project.update!(assignment_id: submission_project.assignment_id)
+        if submission_project.grade.present? && old_project.grade.nil?
+          submission_project.grade.update!(project: old_project)
+          submission_project.association(:grade).reset
+        end
+        submission_project.destroy!
+      end
+    end
 end
