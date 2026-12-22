@@ -22,6 +22,14 @@ RSpec.describe Search::SearchBarComponent, type: :component do
     expect(page).to have_button(type: "submit")
   end
 
+  it "sets autocomplete='off' on search and filter text inputs" do
+    render_inline(described_class.new)
+
+    expect(page).to have_css("input.search-bar-input[autocomplete='off']")
+    expect(page).to have_css("input.tag-input[autocomplete='off']")
+    expect(page).to have_css("input#filter_institute[autocomplete='off']")
+  end
+
   describe "#all_sorting_options" do
     let(:component) { described_class.new }
 

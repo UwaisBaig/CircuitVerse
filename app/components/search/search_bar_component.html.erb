@@ -42,7 +42,7 @@
                   <% end %>
                 </div>
                 <div class="tag-input-container">
-                  <input class="tag-input" type="text" placeholder="<%= filter_labels["projects"]["tags"]["placeholder"] %>" data-search-filters-target="tagInput">
+                  <input class="tag-input" type="text" autocomplete="off" placeholder="<%= filter_labels["projects"]["tags"]["placeholder"] %>" data-search-filters-target="tagInput">
                 </div>
                 <input type="hidden" name="tag" id="filter_tag" value="<%= current_filter_values["tag"] %>" data-search-filters-target="tagHidden">
               </div>
@@ -63,7 +63,7 @@
                 </div>
                 <div class="filter-field">
                   <label class="filter-label" for="filter_institute"><%= filter_labels["users"]["institute"]["label"] %></label>
-                  <input class="filter-input" type="text" name="institute" id="filter_institute" placeholder="<%= filter_labels["users"]["institute"]["placeholder"] %>" value="<%= current_filter_values["institute"] %>" data-search-filters-target="instituteInput">
+                  <input class="filter-input" type="text" name="institute" id="filter_institute" autocomplete="off" placeholder="<%= filter_labels["users"]["institute"]["placeholder"] %>" value="<%= current_filter_values["institute"] %>" data-search-filters-target="instituteInput">
                 </div>
               </div>
               <!-- Actions: Clear + Apply -->
